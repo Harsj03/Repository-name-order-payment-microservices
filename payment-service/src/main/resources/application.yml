@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: payment-service
+
+  kafka:
+    # Local execution (Windows)
+    # bootstrap-servers: localhost:9092
+
+    # Docker execution
+    bootstrap-servers: kafka:29092
+    listener:
+      concurrency: 2
+
+    consumer:
+      group-id: payment-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.harshit.paymentservice.event
+        spring.json.value.default.type: com.harshit.paymentservice.event.OrderCreatedEvent
+        spring.json.use.type.headers: false
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+
+  datasource:
+    # Local execution (Windows)
+    # url: jdbc:postgresql://localhost:5432/payment_db
+
+    # Docker execution
+    url: jdbc:postgresql://host.docker.internal:5432/payment_db
+
+    username: ${PAYMENT_DB_USERNAME:postgres}
+    password: ${PAYMENT_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+server:
+  port: 8083
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
+
+payment:
+  gateway:
+    mock:
+      status: SUCCESS
