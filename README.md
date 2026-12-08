@@ -33,6 +33,10 @@ mvn clean package
 ## Run
 docker compose up -d --build
 
+## API Endpoints
+
+### Order Service
+
 | Method | Endpoint        | Description              | HTTP Status    |
 | ------ | --------------- | ------------------------ | -------------- |
 | GET    | `/orders`       | Retrieve all orders      | 200 OK         |
@@ -42,6 +46,7 @@ docker compose up -d --build
 | DELETE | `/orders/{id}`  | Delete an order          | 204 No Content |
 | POST   | `/test-payment` | Test payment integration | 200 OK         |
 
+### Payment Service
 
 | Method | Endpoint             | Description            | HTTP Status                    |
 | ------ | -------------------- | ---------------------- | ------------------------------ |
